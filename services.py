@@ -23,14 +23,10 @@ def normalize_users(raw_users: list) -> list[dict]:
 
 def filter_users(users: list[dict], keyword: str = "", city: str = "") -> list[dict]:
     """Filter normalized users by a search keyword (name/email/company) and/or city."""
+    if not keyword.strip() and not city.strip():
+        return []
     results = users
 
-    if city and city.strip():
-        target_city = city.strip().lower()
-        results = [
-            u for u in results
-            if u.get("city", "").strip().lower() == target_city
-        ]
 
     if keyword and keyword.strip():
         query = keyword.strip().lower()
