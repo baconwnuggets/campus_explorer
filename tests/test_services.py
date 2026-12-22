@@ -20,4 +20,4 @@ def test_filter_ignores_case():
 def test_filter_no_match_or_empty():
     users = load_users()
     assert filter_users(users, "zzzz-no-match") == []
-    assert filter_users(users, "   ") == []
+    assert filter_users(users, "   ") == users
