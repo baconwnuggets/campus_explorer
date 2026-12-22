@@ -1,16 +1,30 @@
-# This is a sample Python script.
-
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
-
-
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+from api_client import fetch_users
+from services import normalize_users, filter_users
+from storage import save_json
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+def main():
+    try:
+        users = normalize_users(fetch_users())
+    except RuntimeError as error:
+        print(error)
+        return
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+    keyword = input("Search by name or city: ").strip()
+    if not keyword:
+        print("Please type a keyword.")
+        return
+
+    matches = filter_users(users, keyword)
+    print(f"Found {len(matches)} matching user(s):")
+    for user in matches:
+        print(f"- {user['name']} | {user['email']} | {user['city']} | {user['company']}")
+
+    if matches and input("Export to JSON? (y/n): ").strip().lower() == "y":
+        path = input("File name (e.g. results.json): ").strip()
+        if save_json(matches, path):
+            print(f"Saved to {path}")
+
+
+if __name__ == "__main__":
+    main()

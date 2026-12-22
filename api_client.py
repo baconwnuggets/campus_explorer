@@ -29,4 +29,7 @@ def fetch_users(url: str = API_URL, timeout: int = 10) -> list:
     if not isinstance(data, list):
         raise RuntimeError("Unexpected API response format: expected a list of users.")
 
+    if not all(isinstance(user, dict) for user in data):
+        raise RuntimeError("Unexpected API response format: each user must be an object.")
+
     return data
